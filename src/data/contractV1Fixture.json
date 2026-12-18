@@ -1,0 +1,429 @@
+{
+  "contract_version": "v1",
+  "currency": "INR",
+  "time_window": "14d (Dec 04 – Dec 18)",
+  "mode_tags": ["Synthetic", "Offline · Precomputed"],
+  "overview": {
+    "hero_tagline": "Find the network, not just the transaction",
+    "accounts_indexed": 1984,
+    "completed_tx": 84210,
+    "drift_paise": 0,
+    "compacted_share_pct": 0.8,
+    "consolidated_alerts_count": 14,
+    "raw_findings_count": 47,
+    "excluded_hubs_count": 3
+  },
+  "data": {
+    "completed_ingested": 84210,
+    "reversal_ledger_count": 19,
+    "tie_group_count": 42,
+    "dense_index_range": "uint32 [0..1983]",
+    "groups": [
+      {
+        "group": "Excluded",
+        "badge_color": "text-ambertext",
+        "items": [
+          { "reason": "Pending / Unsettled Lifecycle", "action": "Excluded from graph", "rows": 64 },
+          { "reason": "Failed Settlement", "action": "Excluded from graph", "rows": 41 }
+        ],
+        "note": "Linked reversals (19 rows) are routed to the Reversal Ledger, not excluded."
+      },
+      {
+        "group": "Deduplicated",
+        "badge_color": "text-infocore",
+        "items": [
+          { "reason": "Identical Duplicate transaction_id", "action": "Deduplicated", "rows": 23 }
+        ]
+      },
+      {
+        "group": "Quarantined",
+        "badge_color": "text-risk4",
+        "items": [
+          { "reason": "Malformed Schema / Missing Fields", "action": "Quarantined", "rows": 4 },
+          { "reason": "Conflicting Duplicate transaction_id", "action": "Quarantined", "rows": 2 },
+          { "reason": "Negative / Non-Positive Amount", "action": "Quarantined", "rows": 1 },
+          { "reason": "Dangling Account Reference", "action": "Quarantined", "rows": 3 }
+        ]
+      }
+    ],
+    "gates": [
+      { "label": "Single-Currency Enforcement (INR)", "status": "PASS" },
+      { "label": "Monotonic (timestamp, tx_id) Sort", "status": "PASS" },
+      { "label": "Minor-Unit Integer Conversion", "status": "PASS" },
+      { "label": "Dense uint32 Account Indexing", "status": "PASS" }
+    ]
+  },
+  "attribution": {
+    "drift_paise": 0,
+    "compacted_share_pct": 0.8,
+    "max_queue_depth": 64,
+    "active_queue_lots": 41,
+    "max_slice_cap": 512,
+    "active_slices": 138,
+    "confidence_badges": [
+      { "state": "attribution-stable", "desc": "Exact FIFO lot match; zero tie or compaction ambiguity.", "color": "bg-emeralddim border-emeraldcore text-emeraldtext" },
+      { "state": "compacted-present", "desc": "Overflow lots merged into compacted bridge (<1% share).", "color": "bg-tealdim border-tealcore text-tealtext" },
+      { "state": "tie-sensitive", "desc": "Same-timestamp outflows depend on cut order.", "color": "bg-amberdim border-ambercore text-ambertext" },
+      { "state": "reversal-adjusted", "desc": "Linked reversal restored outstanding lot balance.", "color": "bg-slatecard border-infocore text-infocore" },
+      { "state": "unattributed", "desc": "Outflow exceeded tracked opening/inflow lots.", "color": "bg-crimsondim border-crimsoncore text-crimsontext" }
+    ],
+    "fifo_vs_naive_join": [
+      { "metric": "Path-Transaction Recovery", "fifo": "0.91", "naive_join": "0.64", "fifo_better": true },
+      { "metric": "False-Path Rate", "fifo": "0.06", "naive_join": "0.49", "fifo_better": true },
+      { "metric": "Multi-Hop Origin Recovery", "fifo": "0.87", "naive_join": "0.31", "fifo_better": true }
+    ],
+    "trace_rows": [
+      {
+        "timestamp": "2026-12-14 09:12:04",
+        "tx_id": "TX-994812",
+        "from_account": "AC-7F3K92",
+        "to_account": "AC-4B8M19",
+        "origin_seed": "AC-1A4C08",
+        "amount_inr": "₹6,40,000",
+        "amount_short": "₹6.40L",
+        "hold_label": "4m",
+        "confidence": "attribution-stable",
+        "is_possible_external_sink": false
+      },
+      {
+        "timestamp": "2026-12-14 09:16:19",
+        "tx_id": "TX-994855",
+        "from_account": "AC-4B8M19",
+        "to_account": "AC-9D2P61",
+        "origin_seed": "AC-1A4C08",
+        "amount_inr": "₹6,15,000",
+        "amount_short": "₹6.15L",
+        "hold_label": "3m",
+        "confidence": "compacted-present",
+        "is_possible_external_sink": false
+      },
+      {
+        "timestamp": "2026-12-14 09:21:02",
+        "tx_id": "TX-994901",
+        "from_account": "AC-9D2P61",
+        "to_account": "AC-8M4T12",
+        "origin_seed": "AC-1A4C08",
+        "amount_inr": "₹3,05,000",
+        "amount_short": "₹3.05L",
+        "hold_label": "5m",
+        "confidence": "tie-sensitive",
+        "is_possible_external_sink": false
+      },
+      {
+        "timestamp": "2026-12-14 09:24:48",
+        "tx_id": "TX-994940",
+        "from_account": "AC-8M4T12",
+        "to_account": "AC-7F3K92",
+        "origin_seed": "AC-1A4C08",
+        "amount_inr": "₹2,98,000",
+        "amount_short": "₹2.98L",
+        "hold_label": "4m",
+        "confidence": "reversal-adjusted",
+        "is_possible_external_sink": false
+      },
+      {
+        "timestamp": "2026-12-14 09:29:15",
+        "tx_id": "TX-994988",
+        "from_account": "AC-9D2P61",
+        "to_account": "EXT-99",
+        "origin_seed": "Possible external sink",
+        "amount_inr": "₹3,10,000",
+        "amount_short": "₹3.10L",
+        "hold_label": "4m",
+        "confidence": "unattributed",
+        "is_possible_external_sink": true
+      }
+    ]
+  },
+  "detectors": [
+    {
+      "key": "mule",
+      "label": "Mule & Aggregator",
+      "findings": 12,
+      "pct": "80%",
+      "text_class": "text-det-mule",
+      "bar_class": "bg-det-mule"
+    },
+    {
+      "key": "circular",
+      "label": "Circular (3–6 hops)",
+      "findings": 11,
+      "pct": "73%",
+      "text_class": "text-det-cycle",
+      "bar_class": "bg-det-cycle"
+    },
+    {
+      "key": "layering",
+      "label": "Multi-hop Layering",
+      "findings": 8,
+      "pct": "53%",
+      "text_class": "text-det-layer",
+      "bar_class": "bg-det-layer"
+    },
+    {
+      "key": "scatter",
+      "label": "Scatter-Gather",
+      "findings": 6,
+      "pct": "40%",
+      "text_class": "text-det-scatter",
+      "bar_class": "bg-det-scatter"
+    },
+    {
+      "key": "structuring",
+      "label": "Structuring",
+      "findings": 5,
+      "pct": "33%",
+      "text_class": "text-det-struct",
+      "bar_class": "bg-det-struct"
+    },
+    {
+      "key": "leiden",
+      "label": "Leiden Communities",
+      "findings": 5,
+      "pct": "33%",
+      "text_class": "text-det-leiden",
+      "bar_class": "bg-det-leiden"
+    }
+  ],
+  "alerts": [
+    {
+      "id": "ALT-0419",
+      "typology": "Circular + Fan-In Ring",
+      "accounts": 15,
+      "tx_edges": 19,
+      "net_flow": "₹18,42,500",
+      "hold_median": "4 min",
+      "retention": "1.8%",
+      "cohort_credits": "14 credits",
+      "dfs_budget": "10,000 paths",
+      "truncated": false,
+      "primary_reason": "96% inflow forwarded in 4m median hold",
+      "risk": "0.94",
+      "exposure_score": "0.31",
+      "priority_score": "0.96",
+      "merge_uncertain": false,
+      "detectors": ["circular", "mule", "leiden"],
+      "id_color": "text-risk5",
+      "risk_color": "text-risk5",
+      "anchor_account": "AC-9D2P61",
+      "child_findings": [
+        { "detector": "Circular (3–6 hops)", "summary": "2 time-ordered 4-hop cycles through AC-7F3K92 → AC-4B8M19 → AC-9D2P61 → AC-8M4T12", "score": "0.94" },
+        { "detector": "Mule & Aggregator", "summary": "AC-9D2P61 aggregated 14 credits from 11 unique senders", "score": "0.89" },
+        { "detector": "Leiden Communities", "summary": "Cluster C-04 density 3.4x size-matched baseline", "score": "0.81" }
+      ],
+      "exposure": [
+        { "label": "inflow_exposure", "value": "0.31", "pct": "77%", "text_class": "text-exposure", "bar_class": "bg-exposure" },
+        { "label": "outflow_exposure", "value": "0.24", "pct": "60%", "text_class": "text-exposure/80", "bar_class": "bg-exposure/55" }
+      ],
+      "reason_codes": [
+        "96% of inflow forwarded rapidly; median hold 4 min; in 2 time-ordered cycles.",
+        "Collector AC-9D2P61 received 14 small credits from 11 unique senders; 1.8% cohort retention."
+      ]
+    },
+    {
+      "id": "ALT-0382",
+      "typology": "Mule Aggregator",
+      "accounts": 11,
+      "tx_edges": 14,
+      "net_flow": "₹9,76,200",
+      "hold_median": "6 min",
+      "retention": "2.1%",
+      "cohort_credits": "14 credits",
+      "dfs_budget": "10,000 paths",
+      "truncated": false,
+      "primary_reason": "14 small credits from 11 unique senders",
+      "risk": "0.88",
+      "exposure_score": "0.42",
+      "priority_score": "0.91",
+      "merge_uncertain": true,
+      "detectors": ["mule", "structuring"],
+      "id_color": "text-ink",
+      "risk_color": "text-risk3",
+      "anchor_account": "AC-5P9R73",
+      "child_findings": [
+        { "detector": "Mule & Aggregator", "summary": "AC-5P9R73 swept 92% of 14 inbound credits within 6 min", "score": "0.88" },
+        { "detector": "Structuring", "summary": "11 deposits clustered in 82–94% of reporting threshold band", "score": "0.76" }
+      ],
+      "exposure": [
+        { "label": "inflow_exposure", "value": "0.42", "pct": "84%", "text_class": "text-exposure", "bar_class": "bg-exposure" },
+        { "label": "outflow_exposure", "value": "0.19", "pct": "48%", "text_class": "text-exposure/80", "bar_class": "bg-exposure/55" }
+      ],
+      "reason_codes": [
+        "Aggregator AC-5P9R73 consolidated 14 small credits from 11 unique senders within 38 minutes.",
+        "92% of aggregated funds swept to external settlement endpoint within 6 min median hold."
+      ]
+    },
+    {
+      "id": "ALT-0341",
+      "typology": "Scatter-Gather Smurfing",
+      "accounts": 9,
+      "tx_edges": 12,
+      "net_flow": "₹6,14,000",
+      "hold_median": "5 min",
+      "retention": "2.4%",
+      "cohort_credits": "8 splits",
+      "dfs_budget": "10,000 paths",
+      "truncated": true,
+      "primary_reason": "Split disbursement reconverged at AC-6H1W85",
+      "risk": "0.79",
+      "exposure_score": "0.28",
+      "priority_score": "0.83",
+      "merge_uncertain": true,
+      "detectors": ["scatter", "leiden"],
+      "id_color": "text-ink",
+      "risk_color": "text-risk2",
+      "anchor_account": "AC-6H1W85",
+      "child_findings": [
+        { "detector": "Scatter-Gather", "summary": "6-mule fork-and-merge diamond reconverging at AC-6H1W85", "score": "0.79" },
+        { "detector": "Leiden Communities", "summary": "Shared community boundary with 1 tie-sensitive split", "score": "0.71" }
+      ],
+      "exposure": [
+        { "label": "inflow_exposure", "value": "0.28", "pct": "70%", "text_class": "text-exposure", "bar_class": "bg-exposure" },
+        { "label": "outflow_exposure", "value": "0.26", "pct": "65%", "text_class": "text-exposure/80", "bar_class": "bg-exposure/55" }
+      ],
+      "reason_codes": [
+        "Origin disbursement split across 6 mule accounts and reconverged at AC-6H1W85.",
+        "Diamond fork-and-merge subgraph completed within 22 min with 2.4% retention."
+      ]
+    },
+    {
+      "id": "ALT-0298",
+      "typology": "Multi-Hop Layering",
+      "accounts": 7,
+      "tx_edges": 8,
+      "net_flow": "₹4,35,800",
+      "hold_median": "5 min",
+      "retention": "1.8%",
+      "cohort_credits": "5 hops",
+      "dfs_budget": "10,000 paths",
+      "truncated": false,
+      "primary_reason": "5-hop monotonic chain with 1.8% retention",
+      "risk": "0.64",
+      "exposure_score": "0.22",
+      "priority_score": "0.69",
+      "merge_uncertain": false,
+      "detectors": ["layering"],
+      "id_color": "text-ink",
+      "risk_color": "text-risk1",
+      "anchor_account": "AC-2K5N30",
+      "child_findings": [
+        { "detector": "Multi-hop Layering", "summary": "5-hop monotonic chain anchored at AC-2K5N30 with 1.8% per-hop retention", "score": "0.64" }
+      ],
+      "exposure": [
+        { "label": "inflow_exposure", "value": "0.22", "pct": "55%", "text_class": "text-exposure", "bar_class": "bg-exposure" },
+        { "label": "outflow_exposure", "value": "0.20", "pct": "50%", "text_class": "text-exposure/80", "bar_class": "bg-exposure/55" }
+      ],
+      "reason_codes": [
+        "5-hop monotonic time-ordered chain anchored at AC-2K5N30 with 1.8% per-hop retention.",
+        "Zero-branching rapid pass-through; median inter-hop delay 5 min."
+      ]
+    }
+  ],
+  "evaluation": {
+    "held_out": {
+      "badge": "Sample data",
+      "per_typology": [
+        { "typology": "Mule & Aggregator", "l2": "0.88", "l3": "0.76", "fp_per_1k": "1.62" },
+        { "typology": "Circular (3–6 hops)", "l2": "0.86", "l3": "0.74", "fp_per_1k": "1.48" },
+        { "typology": "Multi-hop Layering", "l2": "0.82", "l3": "0.68", "fp_per_1k": "1.95" },
+        { "typology": "Scatter-Gather", "l2": "0.79", "l3": "0.65", "fp_per_1k": "2.10" },
+        { "typology": "Structuring", "l2": "0.84", "l3": "0.70", "fp_per_1k": "1.74" },
+        { "typology": "Leiden Communities", "l2": "0.77", "l3": "0.61", "fp_per_1k": "2.45" }
+      ],
+      "ablation_arms": [
+        {
+          "arm": "1. Rule Baseline (Amount, Frequency, Velocity, Basic Fan-In/Out)",
+          "l2": "0.52",
+          "l3": "0.38",
+          "fp_per_1k": "1.94",
+          "fp_note": "baseline",
+          "is_final": false
+        },
+        {
+          "arm": "2. + Temporal Flow Features & Detectors (FIFO)",
+          "l2": "0.71",
+          "l3": "0.58",
+          "fp_per_1k": "1.68",
+          "fp_note": "-0.26",
+          "is_final": false
+        },
+        {
+          "arm": "3. + Graph Structure & Leiden Communities",
+          "l2": "0.81",
+          "l3": "0.67",
+          "fp_per_1k": "1.42",
+          "fp_note": "-0.26",
+          "is_final": false
+        },
+        {
+          "arm": "4. + Directional Exposure Propagation (λ=0.40)",
+          "l2": "0.85",
+          "l3": "0.71",
+          "fp_per_1k": "1.89",
+          "fp_note": "+0.47 FP cost",
+          "is_final": true
+        }
+      ]
+    },
+    "ibm_hi_small": {
+      "badge": "Synthetic benchmark",
+      "comparability_note": "Only transaction-level metrics computed on the confirmed published split compare to the literature. L0–L3 network and alert-level metrics have no published counterpart.",
+      "rows": [
+        { "pattern": "Fan-In / Fan-Out (Targeted)", "status": "Targeted", "recall": "0.78", "fp_per_1k": "2.15", "is_not_targeted": false },
+        { "pattern": "Cycle (Targeted)", "status": "Targeted", "recall": "0.81", "fp_per_1k": "1.70", "is_not_targeted": false },
+        { "pattern": "Scatter-Gather (Targeted)", "status": "Targeted", "recall": "0.73", "fp_per_1k": "2.40", "is_not_targeted": false },
+        { "pattern": "Out-of-Scope (Random, Bipartite, Stack)", "status": "Not targeted", "recall": "0.14", "fp_per_1k": "—", "is_not_targeted": true }
+      ]
+    }
+  },
+  "limits": [
+    {
+      "title": "1. Claim Statement — Evidence for Triage, Not Proof",
+      "title_color": "text-tealtext",
+      "description": "TraceNet surfaces structured analytical evidence for investigator triage; FIFO attribution and exposure scores are not legal proof of fund ownership or guilt."
+    },
+    {
+      "title": "2. KYC-Decoy Limit",
+      "title_color": "text-ambertext",
+      "description": "Legitimate high-velocity payroll and clearing hubs mimic mule fan-in/fan-out; structural hub exclusion reduces false merges but cannot infer unlabelled KYC exemptions."
+    },
+    {
+      "title": "3. Depth- & Budget-Bounded Search",
+      "title_color": "text-exposure",
+      "description": "Directional exposure is bounded to D=1 or D=2 (not strictly time-respecting), and temporal cycle DFS is path-budgeted with explicit truncation flags."
+    },
+    {
+      "title": "4. Same-Timestamp Ordering",
+      "title_color": "text-infocore",
+      "description": "Tie-group allocation cuts contiguously in deterministic (destination, amount, id) order; mirror-order checks flag tie-sensitive outputs without resolving true intra-second order."
+    },
+    {
+      "title": "5. Closed-World Blindness",
+      "title_color": "text-risk3",
+      "description": "Closed-world ledger boundaries make external cash-outs look like possible external sinks rather than verified illicit exits."
+    },
+    {
+      "title": "6. Retrospective Fixed Window",
+      "title_color": "text-ink",
+      "description": "Detection operates retrospectively over a fixed precomputed window rather than real-time streaming."
+    }
+  ],
+  "searchable_entities": [
+    {
+      "id": "ALT-0419",
+      "title": "ALT-0419 · Circular + Fan-In Ring",
+      "meta": "0.94",
+      "radial_label": "Alert ALT-0419 (AC-9D2P61)",
+      "target_stage": "detect",
+      "text_color": "text-ambertext"
+    },
+    {
+      "id": "AC-9D2P61",
+      "title": "AC-9D2P61 · Collector Anchor",
+      "meta": "1.8% ret",
+      "radial_label": "Account AC-9D2P61",
+      "target_stage": "detect",
+      "text_color": "text-crimsontext"
+    }
+  ]
+}
